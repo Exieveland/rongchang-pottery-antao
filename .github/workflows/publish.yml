@@ -1,0 +1,26 @@
+name: Publish Game Page
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download game HTML
+        run: |
+          curl -fsSL --retry 3 --max-time 600 -o index.html "https://aka.doubaocdn.com/s/146ssiMc0R"
+          ls -l index.html
+      - name: Commit index.html
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          if git diff --cached --quiet; then echo "no change"; else git commit -m "Publish Rongchang pottery game page"; git push; fi
